@@ -1,3 +1,8 @@
+/* Mã hoá ký tự đặc biệt trước khi hiển thị từ khoá (chống chèn mã) */
+function escQ(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+
 /* ═══════════════════════════════════════════════════
    search.js — Logic trang tra cứu hai chiều
    Chiều 1: Tra theo hóa chất  → CHEMICALS  → chemical.html?id=X
@@ -104,13 +109,13 @@ function doSearch() {
         const results = searchChemicals(query);
         if (!results.length) { showState('none'); return; }
         document.getElementById('resultsCount').innerHTML =
-          `Tìm thấy <strong>${results.length}</strong> hóa chất cho "<strong>${query}</strong>"`;
+          `Tìm thấy <strong>${results.length}</strong> hóa chất cho "<strong>${escQ(query)}</strong>"`;
         renderChemicalResults(results);
       } else {
         const results = searchProducts(query);
         if (!results.length) { showState('none'); return; }
         document.getElementById('resultsCount').innerHTML =
-          `Tìm thấy <strong>${results.length}</strong> sản phẩm cho "<strong>${query}</strong>"`;
+          `Tìm thấy <strong>${results.length}</strong> sản phẩm cho "<strong>${escQ(query)}</strong>"`;
         renderProductResults(results);
       }
       showState('results');
